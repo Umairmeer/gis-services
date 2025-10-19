@@ -19,19 +19,12 @@ const WavesIcon = ({ className = "w-6 h-6" }) => (
   </svg>
 );
 
-const BarChartIcon = ({ className = "w-6 h-6" }) => (
+// New icon for training courses
+const UserCheckIcon = ({ className = "w-6 h-6" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <line x1="12" y1="20" x2="12" y2="10"></line>
-    <line x1="18" y1="20" x2="18" y2="4"></line>
-    <line x1="6" y1="20" x2="6" y2="16"></line>
-  </svg>
-);
-
-const AlertTriangleIcon = ({ className = "w-6 h-6" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-    <line x1="12" y1="9" x2="12" y2="13"></line>
-    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+     <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+     <circle cx="8.5" cy="7" r="4" />
+     <polyline points="17 11 19 13 23 9" />
   </svg>
 );
 
@@ -161,28 +154,34 @@ export default function HomePage() {
           <div className="container mx-auto px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Our Core Services</h2>
-              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">We provide a comprehensive range of geospatial and water resource management services.</p>
+              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">We provide a comprehensive range of geospatial, hydrological, and training services.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* --- UPDATED SERVICES GRID --- */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               <ServiceCard 
                 icon={<MapPinIcon className="w-12 h-12 text-cyan-600"/>}
-                title="GIS Data Analysis"
-                description="Harnessing spatial data to provide critical insights for planning, design, and project management."
+                title="GIS Maps for all fields of Study"
+                description="Creating detailed, data-rich GIS maps tailored to diverse fields including urban planning, environmental science, and infrastructure."
               />
               <ServiceCard 
                 icon={<WavesIcon className="w-12 h-12 text-cyan-600"/>}
-                title="Hydrological Modeling"
-                description="Simulating water flow and distribution to predict environmental impact and optimize water systems."
+                title="Hydrology and Hydraulic Design"
+                description="Expert analysis and design for water resource systems, including drainage, flood control, and sustainable water management."
               />
               <ServiceCard 
-                icon={<AlertTriangleIcon className="w-12 h-12 text-cyan-600"/>}
-                title="Flood Risk Assessment"
-                description="Identifying and mitigating flood risks with detailed mapping and vulnerability analysis."
+                icon={<UserCheckIcon className="w-12 h-12 text-cyan-600"/>}
+                title="GIS Training Course"
+                description="Comprehensive, hands-on training for professionals to master GIS software and spatial analysis techniques from the ground up."
               />
               <ServiceCard 
-                icon={<BarChartIcon className="w-12 h-12 text-cyan-600"/>}
-                title="Site Surveying & Mapping"
-                description="Delivering high-precision topographic surveys and detailed site maps for construction and development."
+                icon={<UserCheckIcon className="w-12 h-12 text-cyan-600"/>}
+                title="HEC-HMS Training Course"
+                description="Specialized course focused on the Hydrologic Modeling System (HEC-HMS) for advanced rainfall-runoff simulation and analysis."
+              />
+              <ServiceCard 
+                icon={<UserCheckIcon className="w-12 h-12 text-cyan-600"/>}
+                title="HEC-RAS Training Course"
+                description="In-depth training on the River Analysis System (HEC-RAS) for modeling river hydraulics, sediment transport, and channel flow."
               />
             </div>
           </div>
@@ -279,9 +278,9 @@ export default function HomePage() {
 
 function ServiceCard({ icon, title, description }) {
   return (
-    <div className="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+    <div className="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
       <div className="mb-4">{icon}</div>
-      <h3 className="text-xl font-bold text-slate-800 mb-2">{title}</h3>
+      <h3 className="text-xl font-bold text-slate-800 mb-2 flex-grow">{title}</h3>
       <p className="text-slate-600">{description}</p>
     </div>
   );
@@ -298,3 +297,4 @@ function FeatureCard({ icon, title, description }) {
     </div>
   );
 }
+
